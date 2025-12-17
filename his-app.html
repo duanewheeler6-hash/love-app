@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0a1a">
+    <title>💕 Love Notes - Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a1a;
+            --card: #141428;
+            --card2: #1e1e3a;
+            --accent: #6366f1;
+            --accent2: #818cf8;
+            --pink: #ff6b9d;
+            --gold: #ffd700;
+            --text: #e8e8f8;
+            --text-dim: #8888aa;
+            --success: #4ade80;
+            --error: #f87171;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            padding-bottom: 100px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 25px;
+        }
+        .header h1 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .couple-code {
+            background: var(--card);
+            border: 1px solid var(--accent);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent2);
+        }
+
+        /* Status Bar */
+        .status-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .status-item {
+            flex: 1;
+            min-width: 120px;
+            background: var(--card);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+        }
+        .status-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+        .status-label {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            margin-top: 4px;
+        }
+        .mood-display {
+            font-size: 2rem;
+        }
+
+        /* Navigation */
+        .nav {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+        .nav::-webkit-scrollbar { display: none; }
+        .nav-btn {
+            flex-shrink: 0;
+            padding: 12px 18px;
+            background: var(--card);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            color: var(--text-dim);
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .nav-btn.active {
+            border-color: var(--accent);
+            color: var(--accent2);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        /* Sections */
+        .section { display: none; }
+        .section.active { display: block; }
+
+        /* Cards */
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 14px;
+            background: var(--bg);
+            border: 2px solid rgba(99, 102, 241, 0.3);
+            border-radius: 10px;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--accent);
+        }
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        .form-row {
+            display: flex;
+            gap: 12px;
+        }
+        .form-row > * { flex: 1; }
+
+        /* Buttons */
+        .btn {
+            padding: 14px 24px;
+            border: none;
+            border-radius: 10px;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #4f46e5);
+            color: white;
+        }
+        .btn-primary:hover { transform: translateY(-2px); }
+        .btn-secondary {
+            background: var(--card2);
+            color: var(--text);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .btn-pink {
+            background: linear-gradient(135deg, var(--pink), #ff4778);
+            color: white;
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), #ffaa00);
+            color: #1a1a1a;
+        }
+        .btn-block { width: 100%; }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.85rem;
+        }
+
+        /* Ping Button */
+        .ping-section {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.1), rgba(99, 102, 241, 0.1));
+            border: 2px solid var(--pink);
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+        .ping-btn {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--pink), #ff4778);
+            border: none;
+            font-size: 3rem;
+            cursor: pointer;
+            box-shadow: 0 10px 40px rgba(255, 107, 157, 0.4);
+            transition: all 0.3s;
+            margin-bottom: 15px;
+        }
+        .ping-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 50px rgba(255, 107, 157, 0.6);
+        }
+        .ping-btn:active {
+            transform: scale(0.95);
+        }
+        .ping-btn.sent {
+            animation: pingPulse 0.5s ease;
+        }
+        @keyframes pingPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        .ping-label {
+            font-size: 1rem;
+            color: var(--pink);
+        }
+        .ping-input {
+            margin-top: 15px;
+            max-width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Notes List */
+        .notes-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .note-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: var(--bg);
+            border-radius: 10px;
+            margin-bottom: 8px;
+        }
+        .note-day {
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 12px;
+        }
+        .note-info { flex: 1; min-width: 0; }
+        .note-preview {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .note-meta {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            margin-top: 4px;
+            display: flex;
+            gap: 10px;
+        }
+        .note-viewed { color: var(--success); }
+        .note-actions {
+            display: flex;
+            gap: 6px;
+        }
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: var(--card2);
+            border: none;
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .icon-btn:hover { background: var(--accent); }
+        .icon-btn.delete:hover { background: var(--error); }
+
+        /* Script Generator */
+        .mood-select {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        .mood-btn {
+            padding: 10px 16px;
+            background: var(--bg);
+            border: 1px solid var(--text-dim);
+            border-radius: 20px;
+            color: var(--text-dim);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+        .mood-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+        .script-output {
+            background: var(--bg);
+            border: 1px solid var(--accent);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 15px;
+            min-height: 150px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+        .script-output.loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dim);
+        }
+
+        /* Date Items */
+        .date-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: var(--bg);
+            border-radius: 10px;
+            margin-bottom: 8px;
+        }
+        .date-emoji {
+            width: 45px;
+            height: 45px;
+            background: var(--card2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-right: 12px;
+        }
+        .date-info { flex: 1; }
+        .date-name { font-weight: 600; }
+        .date-value { font-size: 0.85rem; color: var(--text-dim); }
+
+        /* Status Messages */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--success);
+            color: #1a1a1a;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: 600;
+            z-index: 1000;
+            animation: slideUp 0.3s ease;
+        }
+        .toast.error { background: var(--error); color: white; }
+        @keyframes slideUp {
+            from { transform: translateX(-50%) translateY(100px); opacity: 0; }
+            to { transform: translateX(-50%) translateY(0); opacity: 1; }
+        }
+
+        /* Setup Screen */
+        .setup-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .setup-card {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        .setup-card h2 {
+            margin-bottom: 10px;
+        }
+        .setup-card p {
+            color: var(--text-dim);
+            margin-bottom: 25px;
+        }
+        .code-display {
+            background: var(--bg);
+            border: 2px dashed var(--accent);
+            border-radius: 12px;
+            padding: 20px;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 8px;
+            color: var(--gold);
+            margin: 20px 0;
+        }
+
+        /* Connection status */
+        .connection-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--success);
+            color: #1a1a1a;
+            text-align: center;
+            padding: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 100;
+        }
+        .connection-bar.offline { background: #888; color: white; }
+        .connection-bar.error { background: var(--error); color: white; }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.show { display: flex; }
+        .modal {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        .modal h3 { margin-bottom: 15px; }
+        .modal p { color: var(--text-dim); margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="connection-bar" id="connection-bar">Connected</div>
+
+    <!-- Setup Screen -->
+    <div class="setup-screen" id="setup-screen" style="display:none;">
+        <div class="setup-card">
+            <h2>💕 Love Notes</h2>
+            <p>Create a couple code to share with your partner</p>
+            <div class="form-group">
+                <input type="text" id="new-code-input" placeholder="Enter a code (e.g. LOVE2024)" maxlength="10" style="text-transform: uppercase; text-align: center; letter-spacing: 4px;">
+            </div>
+            <button class="btn btn-primary btn-block" onclick="createCouple()">Create Code</button>
+            <div style="margin: 20px 0; color: var(--text-dim);">or</div>
+            <div class="form-group">
+                <input type="text" id="existing-code-input" placeholder="Enter existing code" style="text-transform: uppercase; text-align: center; letter-spacing: 4px;">
+            </div>
+            <button class="btn btn-secondary btn-block" onclick="loadExisting()">Load Existing</button>
+            <div id="setup-error" style="color: var(--error); margin-top: 15px;"></div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="container" id="main-app">
+        <header class="header">
+            <h1>💕 Admin</h1>
+            <div class="couple-code" id="code-display">CODE</div>
+        </header>
+
+        <!-- Status -->
+        <div class="status-bar">
+            <div class="status-item">
+                <div class="status-value" id="days-left">--</div>
+                <div class="status-label">Days Left</div>
+            </div>
+            <div class="status-item">
+                <div class="status-value" id="notes-count">0</div>
+                <div class="status-label">Notes Written</div>
+            </div>
+            <div class="status-item">
+                <div class="mood-display" id="her-mood">😊</div>
+                <div class="status-label">Her Mood</div>
+            </div>
+        </div>
+
+        <!-- Quick Ping -->
+        <div class="ping-section">
+            <button class="ping-btn" id="ping-btn" onclick="sendPing()">💕</button>
+            <div class="ping-label">Tap to send "Thinking of You"</div>
+            <div class="ping-input">
+                <input type="text" id="ping-message" placeholder="Custom message (optional)">
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav">
+            <button class="nav-btn active" onclick="showSection('notes')">💌 Notes</button>
+            <button class="nav-btn" onclick="showSection('dates')">📅 Dates</button>
+            <button class="nav-btn" onclick="showSection('generator')">✨ Ideas</button>
+            <button class="nav-btn" onclick="showSection('settings')">⚙️ Settings</button>
+        </div>
+
+        <!-- Notes Section -->
+        <div id="section-notes" class="section active">
+            <div class="card">
+                <div class="card-title">✏️ Write Love Note</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Day #</label>
+                        <input type="number" id="note-day" min="1" placeholder="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Voice URL</label>
+                        <input type="text" id="note-voice" placeholder="Optional">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Love Note</label>
+                    <textarea id="note-text" placeholder="Write your love note..."></textarea>
+                </div>
+                <button class="btn btn-pink btn-block" onclick="saveNote()">💾 Save Note</button>
+            </div>
+
+            <div class="card">
+                <div class="card-title">📋 Saved Notes</div>
+                <div class="notes-list" id="notes-list">
+                    <p style="color: var(--text-dim); text-align: center;">No notes yet</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dates Section -->
+        <div id="section-dates" class="section">
+            <div class="card">
+                <div class="card-title">📅 Add Special Date</div>
+                <div class="form-group">
+                    <label>Date Name</label>
+                    <input type="text" id="date-name" placeholder="e.g. Our First Date">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="date-value">
+                    </div>
+                    <div class="form-group">
+                        <label>Emoji</label>
+                        <input type="text" id="date-emoji" placeholder="💕" maxlength="2">
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-block" onclick="saveDate()">Add Date</button>
+            </div>
+
+            <div class="card">
+                <div class="card-title">📋 Special Dates</div>
+                <div id="dates-list">
+                    <p style="color: var(--text-dim); text-align: center;">No dates yet</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Generator Section -->
+        <div id="section-generator" class="section">
+            <div class="card">
+                <div class="card-title">✨ Script Generator</div>
+                <p style="color: var(--text-dim); font-size: 0.9rem; margin-bottom: 15px;">
+                    When you're drained, let AI help find the words
+                </p>
+
+                <div class="form-group">
+                    <label>Type</label>
+                    <div class="mood-select" id="type-select">
+                        <div class="mood-btn active" data-type="note">💌 Note</div>
+                        <div class="mood-btn" data-type="voice">🎙️ Voice</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Mood</label>
+                    <div class="mood-select" id="mood-select">
+                        <div class="mood-btn active" data-mood="romantic">💕 Romantic</div>
+                        <div class="mood-btn" data-mood="playful">😜 Playful</div>
+                        <div class="mood-btn" data-mood="missing">🥺 Missing</div>
+                        <div class="mood-btn" data-mood="encouraging">💪 励ます</div>
+                        <div class="mood-btn" data-mood="spicy">🔥 Spicy</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Topic (optional)</label>
+                    <input type="text" id="gen-topic" placeholder="e.g. our first date, her smile...">
+                </div>
+
+                <div class="form-group">
+                    <label>Pet Names</label>
+                    <input type="text" id="gen-petnames" placeholder="baby, babe, my love">
+                </div>
+
+                <button class="btn btn-gold btn-block" onclick="generateScript()">✨ Generate</button>
+
+                <div class="script-output" id="script-output">
+                    Your script will appear here...
+                </div>
+
+                <div class="btn-group" style="margin-top: 15px;">
+                    <button class="btn btn-secondary" onclick="copyScript()">📋 Copy</button>
+                    <button class="btn btn-secondary" onclick="useInNote()">📝 Use in Note</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div id="section-settings" class="section">
+            <div class="card">
+                <div class="card-title">⚙️ Settings</div>
+                <div class="form-group">
+                    <label>Reunion Date</label>
+                    <input type="date" id="reunion-date">
+                </div>
+                <div class="form-group">
+                    <label>Start Date (Day 1)</label>
+                    <input type="date" id="start-date">
+                </div>
+                <div class="form-group">
+                    <label>Your Timezone</label>
+                    <select id="his-timezone">
+                        <option value="America/New_York">Eastern Time (ET)</option>
+                        <option value="America/Chicago">Central Time (CT)</option>
+                        <option value="America/Denver">Mountain Time (MT)</option>
+                        <option value="America/Los_Angeles">Pacific Time (PT)</option>
+                        <option value="Europe/London">London (GMT)</option>
+                        <option value="Europe/Paris">Paris (CET)</option>
+                        <option value="Asia/Tokyo">Tokyo (JST)</option>
+                        <option value="Asia/Shanghai">Shanghai (CST)</option>
+                        <option value="Australia/Sydney">Sydney (AEST)</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary btn-block" onclick="saveSettings()">Save Settings</button>
+            </div>
+
+            <div class="card">
+                <div class="card-title">📤 Backup</div>
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="exportData()">Export</button>
+                    <button class="btn btn-secondary" onclick="document.getElementById('import-file').click()">Import</button>
+                    <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">🔗 Share Code</div>
+                <div class="code-display" id="share-code">----</div>
+                <p style="color: var(--text-dim); font-size: 0.85rem; text-align: center;">
+                    Give this code to your partner to connect
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div class="modal-overlay" id="confirm-modal">
+        <div class="modal">
+            <h3 id="confirm-title">Confirm</h3>
+            <p id="confirm-message">Are you sure?</p>
+            <div class="btn-group" style="justify-content: center;">
+                <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-primary" id="confirm-btn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+    <script>
+        // ============ FIREBASE CONFIG ============
+        const firebaseConfig = {
+            apiKey: "AIzaSyBOTyTuZ4JbqaBsA_6Rhpzp_r66gHPmK3E",
+            authDomain: "couple-sync-634b8.firebaseapp.com",
+            databaseURL: "https://couple-sync-634b8-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "couple-sync-634b8",
+            storageBucket: "couple-sync-634b8.firebasestorage.app",
+            messagingSenderId: "553843308656",
+            appId: "1:553843308656:web:dcc6afd7dd5f7266505cb5"
+        };
+
+        let db = null;
+        let coupleCode = null;
+        let appData = { notes: {}, specialDates: {} };
+
+        // ============ INITIALIZATION ============
+        function init() {
+            coupleCode = getCookie('coupleCode');
+
+            if (firebaseConfig.apiKey === "YOUR_API_KEY") {
+                // Demo mode
+                document.getElementById('setup-screen').style.display = 'none';
+                document.getElementById('main-app').style.display = 'block';
+                coupleCode = 'DEMO';
+                document.getElementById('code-display').textContent = coupleCode;
+                document.getElementById('share-code').textContent = coupleCode;
+                setConnection('demo', 'Demo Mode');
+                return;
+            }
+
+            if (coupleCode) {
+                initFirebase();
+                document.getElementById('setup-screen').style.display = 'none';
+                document.getElementById('main-app').style.display = 'block';
+                document.getElementById('code-display').textContent = coupleCode;
+                document.getElementById('share-code').textContent = coupleCode;
+            } else {
+                document.getElementById('setup-screen').style.display = 'flex';
+                document.getElementById('main-app').style.display = 'none';
+            }
+
+            setupMoodButtons();
+        }
+
+        function initFirebase() {
+            try {
+                firebase.initializeApp(firebaseConfig);
+                db = firebase.database();
+                setConnection('connected', 'Connected');
+                loadData();
+                subscribeToMood();
+            } catch (e) {
+                console.error('Firebase error:', e);
+                setConnection('error', 'Connection Error');
+            }
+        }
+
+        function createCouple() {
+            const code = document.getElementById('new-code-input').value.trim().toUpperCase();
+            if (!code || code.length < 4) {
+                document.getElementById('setup-error').textContent = 'Code must be at least 4 characters';
+                return;
+            }
+            coupleCode = code;
+            setCookie('coupleCode', code, 365);
+            initFirebase();
+            document.getElementById('setup-screen').style.display = 'none';
+            document.getElementById('main-app').style.display = 'block';
+            document.getElementById('code-display').textContent = code;
+            document.getElementById('share-code').textContent = code;
+        }
+
+        function loadExisting() {
+            const code = document.getElementById('existing-code-input').value.trim().toUpperCase();
+            if (!code) {
+                document.getElementById('setup-error').textContent = 'Please enter a code';
+                return;
+            }
+            coupleCode = code;
+            setCookie('coupleCode', code, 365);
+            initFirebase();
+            document.getElementById('setup-screen').style.display = 'none';
+            document.getElementById('main-app').style.display = 'block';
+            document.getElementById('code-display').textContent = code;
+            document.getElementById('share-code').textContent = code;
+        }
+
+        // ============ DATA ============
+        function loadData() {
+            if (!db || !coupleCode) return;
+
+            db.ref(`couples/${coupleCode}`).on('value', (snapshot) => {
+                appData = snapshot.val() || { notes: {}, specialDates: {} };
+                updateUI();
+            });
+        }
+
+        function subscribeToMood() {
+            if (!db || !coupleCode) return;
+
+            db.ref(`couples/${coupleCode}/herMood`).on('value', (snapshot) => {
+                const mood = snapshot.val();
+                if (mood) {
+                    document.getElementById('her-mood').textContent = mood.emoji || '😊';
+                    // Alert if she's sad
+                    if (['sad', 'stressed', 'missing'].includes(mood.mood)) {
+                        showToast(`She's feeling ${mood.emoji} - maybe give her a call? 💕`);
+                    }
+                }
+            });
+        }
+
+        function updateUI() {
+            // Days left
+            if (appData.reunionDate) {
+                const reunion = new Date(appData.reunionDate);
+                const now = new Date();
+                const days = Math.ceil((reunion - now) / (1000 * 60 * 60 * 24));
+                document.getElementById('days-left').textContent = Math.max(0, days);
+                document.getElementById('reunion-date').value = appData.reunionDate;
+            }
+
+            if (appData.startDate) {
+                document.getElementById('start-date').value = appData.startDate;
+            }
+
+            if (appData.hisTimezone) {
+                document.getElementById('his-timezone').value = appData.hisTimezone;
+            }
+
+            // Notes count
+            const notesCount = Object.keys(appData.notes || {}).length;
+            document.getElementById('notes-count').textContent = notesCount;
+
+            // Render notes list
+            renderNotes();
+            renderDates();
+        }
+
+        // ============ NOTES ============
+        function saveNote() {
+            const day = parseInt(document.getElementById('note-day').value);
+            const text = document.getElementById('note-text').value.trim();
+            const voice = document.getElementById('note-voice').value.trim();
+
+            if (!day || day < 1) {
+                showToast('Enter a valid day number', 'error');
+                return;
+            }
+            if (!text && !voice) {
+                showToast('Enter a note or voice URL', 'error');
+                return;
+            }
+
+            const noteData = {
+                text: text,
+                voiceUrl: voice,
+                createdAt: Date.now()
+            };
+
+            if (db && coupleCode && firebaseConfig.apiKey !== "YOUR_API_KEY") {
+                db.ref(`couples/${coupleCode}/notes/${day}`).set(noteData);
+            } else {
+                appData.notes = appData.notes || {};
+                appData.notes[day] = noteData;
+                renderNotes();
+            }
+
+            // Clear form
+            document.getElementById('note-day').value = '';
+            document.getElementById('note-text').value = '';
+            document.getElementById('note-voice').value = '';
+
+            showToast(`Day ${day} note saved! 💕`);
+        }
+
+        function renderNotes() {
+            const container = document.getElementById('notes-list');
+            const notes = appData.notes || {};
+            const days = Object.keys(notes).map(Number).sort((a, b) => a - b);
+
+            if (days.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-dim); text-align: center;">No notes yet</p>';
+                return;
+            }
+
+            container.innerHTML = days.map(day => {
+                const note = notes[day];
+                const preview = note.text ? note.text.substring(0, 50) + (note.text.length > 50 ? '...' : '') : '(voice only)';
+                const hasVoice = note.voiceUrl ? '🎙️' : '';
+                const viewed = note.viewedAt ? `<span class="note-viewed">✓ Viewed</span>` : '';
+
+                return `
+                    <div class="note-item">
+                        <div class="note-day">${day}</div>
+                        <div class="note-info">
+                            <div class="note-preview">${hasVoice} ${preview}</div>
+                            <div class="note-meta">${viewed}</div>
+                        </div>
+                        <div class="note-actions">
+                            <button class="icon-btn" onclick="editNote(${day})">✏️</button>
+                            <button class="icon-btn delete" onclick="deleteNote(${day})">🗑️</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function editNote(day) {
+            const note = appData.notes[day];
+            document.getElementById('note-day').value = day;
+            document.getElementById('note-text').value = note.text || '';
+            document.getElementById('note-voice').value = note.voiceUrl || '';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function deleteNote(day) {
+            showConfirm(`Delete Day ${day} note?`, () => {
+                if (db && coupleCode && firebaseConfig.apiKey !== "YOUR_API_KEY") {
+                    db.ref(`couples/${coupleCode}/notes/${day}`).remove();
+                } else {
+                    delete appData.notes[day];
+                    renderNotes();
+                }
+                showToast('Note deleted');
+            });
+        }
+
+        // ============ DATES ============
+        function saveDate() {
+            const name = document.getElementById('date-name').value.trim();
+            const date = document.getElementById('date-value').value;
+            const emoji = document.getElementById('date-emoji').value.trim() || '📅';
+
+            if (!name || !date) {
+                showToast('Enter name and date', 'error');
+                return;
+            }
+
+            const dateId = Date.now();
+            const dateData = { name, date, emoji };
+
+            if (db && coupleCode && firebaseConfig.apiKey !== "YOUR_API_KEY") {
+                db.ref(`couples/${coupleCode}/specialDates/${dateId}`).set(dateData);
+            } else {
+                appData.specialDates = appData.specialDates || {};
+                appData.specialDates[dateId] = dateData;
+                renderDates();
+            }
+
+            document.getElementById('date-name').value = '';
+            document.getElementById('date-value').value = '';
+            document.getElementById('date-emoji').value = '';
+
+            showToast('Date added! 📅');
+        }
+
+        function renderDates() {
+            const container = document.getElementById('dates-list');
+            const dates = appData.specialDates || {};
+            const dateArray = Object.entries(dates);
+
+            if (dateArray.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-dim); text-align: center;">No dates yet</p>';
+                return;
+            }
+
+            container.innerHTML = dateArray.map(([id, d]) => `
+                <div class="date-item">
+                    <div class="date-emoji">${d.emoji}</div>
+                    <div class="date-info">
+                        <div class="date-name">${d.name}</div>
+                        <div class="date-value">${new Date(d.date).toLocaleDateString()}</div>
+                    </div>
+                    <button class="icon-btn delete" onclick="deleteDate('${id}')">🗑️</button>
+                </div>
+            `).join('');
+        }
+
+        function deleteDate(id) {
+            showConfirm('Delete this date?', () => {
+                if (db && coupleCode && firebaseConfig.apiKey !== "YOUR_API_KEY") {
+                    db.ref(`couples/${coupleCode}/specialDates/${id}`).remove();
+                } else {
+                    delete appData.specialDates[id];
+                    renderDates();
+                }
+                showToast('Date deleted');
+            });
+        }
+
+        // ============ PING ============
+        function sendPing() {
+            const btn = document.getElementById('ping-btn');
+            const message = document.getElementById('ping-message').value.trim() || 'Thinking of you! 💕';
+
+            btn.classList.add('sent');
+            setTimeout(() => btn.classList.remove('sent'), 500);
+
+            if (db && coupleCode && firebaseConfig.apiKey !== "YOUR_API_KEY") {
+                db.ref(`couples/${coupleCode}/pings`).push({
+                    message: message,
+                    timestamp: Date.now()
+                });
+            }
+
+            document.getElementById('ping-message').value = '';
+            showToast('She knows you\'re thinking of her! 💕');
+        }
+
+        // ============ SETTINGS ============
+        function saveSettings() {
+            const reunionDate = document.getElementById('reunion-date').value;
+            const startDate = document.getElementById('start-date').value;
+            const timezone = document.getElementById('his-timezone').value;
+
+            if (db && coupleCode && firebaseConfig.apiKey !== "YOUR_API_KEY") {
+                db.ref(`couples/${coupleCode}`).update({
+                    reunionDate: reunionDate,
+                    startDate: startDate,
+                    hisTimezone: timezone
+                });
+            } else {
+                appData.reunionDate = reunionDate;
+                appData.startDate = startDate;
+                appData.hisTimezone = timezone;
+                updateUI();
+            }
+
+            showToast('Settings saved! ⚙️');
+        }
+
+        // ============ GENERATOR ============
+        let selectedType = 'note';
+        let selectedMood = 'romantic';
+
+        function setupMoodButtons() {
+            document.querySelectorAll('#type-select .mood-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('#type-select .mood-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    selectedType = btn.dataset.type;
+                });
+            });
+
+            document.querySelectorAll('#mood-select .mood-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('#mood-select .mood-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    selectedMood = btn.dataset.mood;
+                });
+            });
+        }
+
+        async function generateScript() {
+            const topic = document.getElementById('gen-topic').value.trim();
+            const petNames = document.getElementById('gen-petnames').value.trim() || 'baby, babe, my love';
+            const output = document.getElementById('script-output');
+
+            output.textContent = '✨ Generating...';
+            output.classList.add('loading');
+
+            const moodDesc = {
+                romantic: 'deeply romantic and loving',
+                playful: 'playful and teasing with humor',
+                missing: 'expressing how much you miss her',
+                encouraging: 'supportive and uplifting',
+                spicy: 'flirty and suggestive'
+            };
+
+            const typeInst = selectedType === 'note'
+                ? 'Write a short love note (3-5 sentences).'
+                : 'Write a voice message script (30-60 seconds when spoken).';
+
+            const prompt = `You're helping a husband write a ${selectedType} for his wife while apart.
+MOOD: ${moodDesc[selectedMood]}
+PET NAMES: ${petNames}
+${topic ? `TOPIC: ${topic}` : ''}
+${typeInst}
+Be authentic, use provided pet names. Give 2 versions.`;
+
+            try {
+                const handlerId = 'gen-' + Date.now();
+                window.Poe.registerHandler(handlerId, (result) => {
+                    const msg = result.responses[0];
+                    if (msg.status === 'complete') {
+                        output.textContent = msg.content;
+                        output.classList.remove('loading');
+                    } else if (msg.status === 'error') {
+                        output.textContent = 'Error: ' + msg.statusText;
+                        output.classList.remove('loading');
+                    }
+                });
+
+                await window.Poe.sendUserMessage(`@Claude-Sonnet-4.5 ${prompt}`, {
+                    handler: handlerId,
+                    stream: false,
+                    openChat: false
+                });
+            } catch (e) {
+                output.textContent = 'Error generating. Try again!';
+                output.classList.remove('loading');
+            }
+        }
+
+        function copyScript() {
+            const text = document.getElementById('script-output').textContent;
+            navigator.clipboard.writeText(text);
+            showToast('Copied! 📋');
+        }
+
+        function useInNote() {
+            const text = document.getElementById('script-output').textContent;
+            document.getElementById('note-text').value = text;
+            showSection('notes');
+            showToast('Added to note editor');
+        }
+
+        // ============ NAVIGATION ============
+        function showSection(section) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(`section-${section}`).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // ============ EXPORT/IMPORT ============
+        function exportData() {
+            const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'love-notes-backup.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Exported! 📤');
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (db && coupleCode && firebaseConfig.apiKey !== "YOUR_API_KEY") {
+                        db.ref(`couples/${coupleCode}`).set(imported);
+                    } else {
+                        appData = imported;
+                        updateUI();
+                    }
+                    showToast('Imported! 📥');
+                } catch (err) {
+                    showToast('Invalid file', 'error');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // ============ HELPERS ============
+        function setConnection(type, text) {
+            const bar = document.getElementById('connection-bar');
+            bar.className = 'connection-bar';
+            if (type === 'offline') bar.classList.add('offline');
+            if (type === 'error') bar.classList.add('error');
+            if (type === 'demo') bar.style.background = '#6366f1';
+            bar.textContent = text;
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function showConfirm(message, onConfirm) {
+            document.getElementById('confirm-message').textContent = message;
+            document.getElementById('confirm-modal').classList.add('show');
+            document.getElementById('confirm-btn').onclick = () => {
+                closeModal();
+                onConfirm();
+            };
+        }
+
+        function closeModal() {
+            document.getElementById('confirm-modal').classList.remove('show');
+        }
+
+        function getCookie(name) {
+            const value = `; ${document.cookie}`;
+            const parts = value.split(`; ${name}=`);
+            if (parts.length === 2) return parts.pop().split(';').shift();
+            return null;
+        }
+
+        function setCookie(name, value, days) {
+            const expires = new Date(Date.now() + days * 864e5).toUTCString();
+            document.cookie = `${name}=${value}; expires=${expires}; path=/`;
+        }
+
+        // Init
+        init();
+    </script>
+</body>
+</html>
